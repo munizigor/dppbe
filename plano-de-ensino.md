@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Estabelecimento de Ensino** | Centro de Estratégia, Política e Doutrina – CEPED |
+| **Estabelecimento de Ensino** | Centro de Estudos de Política, Estratégia e Doutrina – CEPED |
 | **Curso** | CAEO – Curso de Altos Estudos para Oficiais |
 | **Ano de elaboração** | 2025 |
 | **Núcleo** | Gestão |

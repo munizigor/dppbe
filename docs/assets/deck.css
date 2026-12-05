@@ -543,35 +543,43 @@ em {
 
 /* ---------- arco da disciplina ---------- */
 
+/* Seis colunas iguais: o arco é uma sequência, e larguras desiguais
+   sugeriam pesos diferentes. Aulas de campo levam o fundo --field,
+   o mesmo tratamento da trilha da página da disciplina. */
 .arc {
-    display: flex;
-    align-items: stretch;
+    --field: #fbeceb;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
     gap: 12px;
     margin-top: 12px;
 }
 
 .arc__step {
-    flex: 1;
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--hair);
-    border-radius: 16px;
-    padding: 24px 18px;
-    text-align: center;
-    opacity: .55;
+    border-radius: 14px;
+    padding: 22px 18px 20px;
+    text-align: left;
+    background: var(--bg);
+    opacity: .62;
+}
+
+.arc__step--field {
+    background: var(--field);
+    border-color: transparent;
 }
 
 .arc__step.is-now {
     opacity: 1;
     border-color: var(--accent);
     border-width: 2px;
-    background: var(--chip);
 }
 
 .arc__n {
-    font-size: 15px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
+    font-size: 16px;
     color: var(--mute);
-    font-weight: 650;
+    font-weight: 600;
 }
 
 .arc__step.is-now .arc__n {
@@ -579,17 +587,26 @@ em {
 }
 
 .arc__t {
-    font-size: 23px;
-    font-weight: 600;
-    line-height: 1.24;
-    margin-top: 12px;
-    letter-spacing: -.015em;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-top: 10px;
+    letter-spacing: -.02em;
+}
+
+.arc__sub {
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--mute);
+    margin-top: 10px;
 }
 
 .arc__mode {
     font-size: 15px;
-    color: var(--mute);
-    margin-top: 10px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: auto;
+    padding-top: 18px;
 }
 
 /* ---------- matriz 2x2 ---------- */
