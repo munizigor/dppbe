@@ -87,9 +87,13 @@
         hudCount.innerHTML = '<b>' + (cur + 1) + '</b> / ' + slides.length;
         progress.style.width = ((cur + 1) / slides.length * 100) + '%';
 
-        var n = s.querySelector('.notes');
-        notesBody.innerHTML = n ? n.innerHTML
-            : '<p style="color:#6e6e73">Sem notas para este slide.</p>';
+        // O deck do aluno é publicado sem o painel de notas (ver
+        // scripts/publicar_decks.py); só o deck do docente o tem.
+        if (notesBody) {
+            var n = s.querySelector('.notes');
+            notesBody.innerHTML = n ? n.innerHTML
+                : '<p style="color:#6e6e73">Sem notas para este slide.</p>';
+        }
 
         var items = ovGrid.children;
         for (var k = 0; k < items.length; k++) {
@@ -218,7 +222,7 @@
             case 'r': resetTimer(); break;
             case '+': case '=': bumpTimer(30); break;
             case '-': bumpTimer(-30); break;
-            case 'p': notes.classList.toggle('open'); break;
+            case 'p': if (notes) notes.classList.toggle('open'); break;
             case 'o': help.classList.remove('open'); overview.classList.toggle('open'); break;
             case 'b': blackout.classList.toggle('open'); break;
             case 'f':
