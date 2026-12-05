@@ -83,6 +83,9 @@
 
     function paint() {
         var s = slides[cur];
+        // no painel vermelho de bloco, o HUD e a barra de progresso mudam
+        // de cor para continuar legíveis
+        document.body.classList.toggle('on-divider', s.classList.contains('slide--divider'));
         hudBlock.textContent = s.getAttribute('data-hud') || '';
         hudCount.innerHTML = '<b>' + (cur + 1) + '</b> / ' + slides.length;
         progress.style.width = ((cur + 1) / slides.length * 100) + '%';
